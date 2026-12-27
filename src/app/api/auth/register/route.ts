@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { after, NextResponse } from 'next/server';
+import { Prisma } from '@/generated/prisma/client';
 import { hashPassword } from '@/lib/password';
 import { sendVerificationEmail } from '@/lib/email';
 import { getUniqIdValue } from '@/lib/get-uniq-id-value';
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
 
     if (existingUser) {
       return NextResponse.json(
-        { message: 'Этот email уже зарегистрирован' },
+        { message: 'Пользователь с таким email уже существует' },
         { status: 409 },
       );
     }
@@ -78,6 +79,16 @@ export async function POST(request: Request) {
       { status: 201 },
     );
   } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === 'P2002'
+    ) {
+      return NextResponse.json(
+        { message: 'Этот email уже зарегистрирован' },
+        { status: 409 },
+      );
+    }
+
     console.error('Registration error:', error);
 
     return NextResponse.json(
