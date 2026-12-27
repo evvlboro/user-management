@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
-import { NextResponse } from 'next/server';
+import { connection, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
 export async function GET(request: Request) {
+  await connection();
+
   try {
     const { searchParams } = new URL(request.url);
     const token = searchParams.get('token');
