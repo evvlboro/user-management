@@ -47,4 +47,4 @@ npm run dev
 
 ## Демо
 
-Ссылка: [Будет добавлена после публикации]
+Ссылка: https://user-management-gold-mu.vercel.app/
