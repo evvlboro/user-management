@@ -84,7 +84,7 @@ export async function POST(request: Request) {
       error.code === 'P2002'
     ) {
       return NextResponse.json(
-        { message: 'Этот email уже зарегистрирован' },
+        { message: 'Пользователь с таким email уже существует' },
         { status: 409 },
       );
     }
